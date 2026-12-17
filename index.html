@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atikur Rahman Titas — Portfolio</title>
+<meta name="claude:search" content="A minimal two-column personal portfolio for a microbiologist and health informatics researcher. A sticky left column holds the name, photo, short bio and links; the right column lists selected research projects with descriptions, tool badges, code or paper links and simple bar-chart figures, followed by experience. Plain white page with thin dividers, like a data scientist's GitHub Pages portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#111,#f1f2f4);--h:light-dark(#222,#e8eaed);--body:light-dark(#444,#b8bdc4);--muted:light-dark(#777,#8a9099);--link:light-dark(#1a6fb0,#6cb4ee);--line:light-dark(#e2e2e2,#2a2e34);--badge:light-dark(#f1f1f1,#23272d);--bar:light-dark(#3e5c9a,#7f9fe0);--track:light-dark(#eef1f4,#1d2127)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+h1,h2,h3{color:var(--h);margin:0;line-height:1.2}
+p{margin:0}
+.page{max-width:900px;margin:0 auto;padding:64px 20px 96px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:90px}
+aside{position:sticky;top:48px;align-self:start;display:grid;gap:24px}
+aside h1{font-size:30px;color:var(--ink);font-weight:700;line-height:1.18}
+.photo{aspect-ratio:270/290;background:linear-gradient(160deg,#dfe9e5,#b9cfc7);display:grid;place-items:center;color:#2f4a41;font:700 64px/1 "Open Sans",sans-serif;letter-spacing:.02em}
+aside .links{display:grid;gap:6px}
+main>h2{font-size:22px;font-weight:700;padding-bottom:22px}
+.proj{border-top:1px solid var(--line);padding:28px 0;display:grid;gap:16px}
+.proj h3{font-size:17px;font-weight:700;line-height:1.25}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badges span{background:var(--badge);color:var(--ink);font-size:12.5px;padding:2px 7px;border-radius:3px}
+figure{margin:0;display:grid;gap:8px}
+figcaption{font-size:13.5px;color:var(--h)}figcaption b{font-weight:700}
+.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:13px}
+.bar i{display:block;height:12px;background:var(--track)}
+.bar i b{display:block;height:100%;background:var(--bar)}
+.bar span:last-child{color:var(--h);text-align:right}
+.exp{border-top:1px solid var(--line);padding-top:28px;display:grid;gap:10px}
+.exp h3{font-size:17px}
+.row{display:flex;justify-content:space-between;gap:16px;font-size:14.5px}
+.row span:last-child{color:var(--muted);white-space:nowrap}
+.note{font-size:13px;color:var(--muted)}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+@media(max-width:760px){.page{grid-template-columns:1fr;gap:48px;padding-top:40px}aside{position:static}.photo{max-width:270px}.row{flex-direction:column;gap:0}}
+</style>
+</head>
+<body>
+<div class="page">
+<aside>
+  <h1>Atikur Rahman Titas</h1>
+  <div class="photo" role="img" aria-label="Monogram placeholder for a profile photo">AT</div>
+  <p>Microbiologist and health informatics researcher. Research Assistant in Health Informatics at Bangladesh University of Health Sciences, finishing an MSc (CGPA 3.94). Previously in pharmaceutical quality control at Renata PLC and molecular microbiology at Gono Bishwabidyalay.</p>
+  <p>Ranked first in my BSc Microbiology class.</p>
+  <div class="links" id="links"></div>
+</aside>
+<main>
+  <h2>Selected projects in microbiology, medical imaging and explainable AI</h2>
+  <div id="projects"></div>
+  <section class="exp">
+    <h3>Experience</h3>
+    <div id="exp"></div>
+  </section>
+  <section class="exp" style="margin-top:28px">
+    <h3>Education</h3>
+    <div class="row"><span>MSc, Health Informatics — Bangladesh University of Health Sciences</span><span>2025 – exp. Jan 2027</span></div>
+    <div class="row"><span>BSc (Hons), Microbiology — Gono Bishwabidyalay · CGPA 3.86, 1st in class</span><span>2016 – 2020</span></div>
+  </section>
+  <section class="exp" style="margin-top:28px">
+    <h3>Training</h3>
+    <div class="row"><span>Computer Vision for Medical Imaging — Innovative Skills Limited</span><span>Jun – Oct 2026</span></div>
+  </section>
+  <footer>© 2026 Atikur Rahman Titas · Dhaka, Bangladesh</footer>
+</main>
+</div>
+<script>
+{
+// Fill in empty links and they appear automatically.
+const LINKS={github:'https://github.com/atikurtitas',email:'titas3396@gmail.com',linkedin:'',scholar:'',microbesbio:'https://microbesbioai.com',youtube:''};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const a=(t,u)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+document.getElementById('links').innerHTML=[
+  LINKS.github&&a('View my GitHub',LINKS.github),
+  `<a href="mailto:${esc(LINKS.email)}">${esc(LINKS.email)}</a>`,
+  LINKS.linkedin&&a('View my LinkedIn profile',LINKS.linkedin),
+  LINKS.scholar&&a('Google Scholar',LINKS.scholar),
+  LINKS.microbesbio&&a('MicrobesBio AI (microbesbioai.com)',LINKS.microbesbio)].filter(Boolean).join('');
+const gh='https://github.com/atikurtitas/';
+const P=[
+ {t:'Explainable brain-tumour classification from MRI (HViT-DBSA)',
+  p:'A pretrained Vision Transformer with a Dual-Branch Spatial Attention neck, explained with transformer-adapted Layer-wise Relevance Propagation heatmaps. I re-split the pooled dataset 70/15/15 to fix a distribution mismatch in the standard benchmark. First-author manuscript under review at Scientific Reports.',
+  b:['Python','PyTorch','Vision Transformer','Explainable AI (LRP)','MRI'],l:[['View code on GitHub',gh+'vision-transformer-brain-tumor']],
+  f:['Test-set results, four classes (glioma, meningioma, pituitary, no tumour)',[['Accuracy',92.4,'%'],['Macro-F1',93,'0.93']]]},
+ {t:'Does ImageNet pretraining help classify Gram-stained bacteria?',
+  p:'My MSc thesis. 1,966 microscope images of 32 bacterial types. Overlapping fields from the same slide were grouped with perceptual hashing and keypoint matching and kept in one fold of 5-fold cross-validation, so models could not memorise slides. Seven models, 105 runs. Every architecture gained from pretraining; large networks trained from scratch scored below a compact CNN.',
+  b:['Python','PyTorch','ConvNeXt','EfficientNetV2','Computer vision'],l:[],
+  f:['Best model, pretrained ConvNeXt-Tiny',[['Macro-F1',97.7,'0.977']]]},
+ {t:'Antibiotic resistance in hospital isolates from Dhaka',
+  p:'100 blood, urine and pus specimens from two hospitals over 12 months gave 146 isolates; 24% were multidrug-resistant, including 37.7% of E. coli. Published in the Yemen Journal of Medicine (2024).',
+  b:['Antibiogram','Culture & biochemistry','MAR index','AMR surveillance'],l:[['Read the paper','https://doi.org/10.18231/j.yjom.2024.007']],
+  f:['Share of resistant isolates by antibiotic',[['Azithromycin',100,'%'],['Aztreonam',90,'%'],['Amoxicillin-clavulanate',75,'%'],['Ciprofloxacin',55,'%'],['Ceftazidime',10,'%']]]},
+ {t:'Foodborne pathogens in fast food and raw vegetables',
+  p:'Two co-authored field studies in Bangladesh. In 120 fast-food samples from Gazipur, PCR confirmed the nuc gene in S. aureus and malB in E. coli, and every characterised nuc-positive S. aureus was resistant to penicillin, cefoxitin and oxacillin. In 35 raw-vegetable samples from Dinajpur, most E. coli and V. cholerae isolates were multidrug-resistant.',
+  b:['PCR','16S rRNA','Biofilm assay','Antibiogram'],l:[['Fast-food paper (2025)','https://doi.org/10.69517/jber.2025.02.01.0002'],['Raw-vegetable paper (2024)','https://doi.org/10.69517/jber.2024.01.01.0006']],
+  f:['Multidrug-resistant share of isolates, raw-vegetable study',[['E. coli',62.5,'%'],['V. cholerae',92.3,'%']]]},
+ {t:'Human Activity Recognition benchmark',
+  p:'A machine-learning benchmark on tri-axial accelerometer data: 18 activities, 1,918 samples, statistical time-series features, strict subject-wise splits and GroupKFold cross-validation.',
+  b:['Python','scikit-learn','Wearable sensors','Jupyter'],l:[['View code on GitHub',gh+'har-machine-learning-benchmark']]},
+ {t:'MicrobesBio AI',
+  p:'A bilingual Bangla–English learning platform for microbiology and biotechnology students, with an AI Tutor for practical and viva preparation. Virtual labs such as PCR and Gram staining are planned. I also make Bangla science explainer videos on YouTube.',
+  b:['Science communication','Bangla','AI tutor','YouTube'],l:[LINKS.microbesbio&&['Visit microbesbioai.com',LINKS.microbesbio],LINKS.youtube&&['Watch on YouTube',LINKS.youtube]].filter(Boolean)}
+];
+let n=0;
+const fig=f=>{if(!f)return '';n++;return `<figure><figcaption><b>Figure ${n}</b>: ${esc(f[0])}</figcaption>${f[1].map(([k,v,u])=>`<div class="bar"><span>${esc(k)}</span><i><b style="width:${v}%"></b></i><span>${u==='%'?esc(v+'%'):esc(u)}</span></div>`).join('')}</figure>`};
+document.getElementById('projects').innerHTML=P.map(x=>`<article class="proj"><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p><div class="badges">${x.b.map(s=>`<span>${esc(s)}</span>`).join('')}</div>${fig(x.f)}${x.l.length?`<p>${x.l.map(([t,u])=>a(t,u)).join(' · ')}</p>`:''}</article>`).join('');
+const E=[['Research Assistant, Health Informatics — BUHS','Sep 2025 – present'],['Intern — BrainAI Technologies','Internship'],['Research Assistant, Microbiology — Gono Bishwabidyalay','Oct 2024 – Jul 2025'],['Senior Officer, Microbiology Lab — Renata PLC','Mar 2022 – Jun 2024'],['Research Assistant, Microbiology — Gono Bishwabidyalay','Oct 2019 – Jan 2022']];
+document.getElementById('exp').innerHTML=E.map(([r,d])=>`<div class="row"><span>${esc(r)}</span><span>${esc(d)}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
