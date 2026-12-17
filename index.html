@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#111,#f1f2f4);--h:light-dark(#222,#e8eaed);--body:light-dark(#444,#b8bdc4);--muted:light-dark(#777,#8a9099);--link:light-dark(#1a6fb0,#6cb4ee);--line:light-dark(#e2e2e2,#2a2e34);--badge:light-dark(#f1f1f1,#23272d);--bar:light-dark(#3e5c9a,#7f9fe0);--track:light-dark(#eef1f4,#1d2127)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#fff,#121417);--ink:light-dark(#111,#f1f2f4);--h:light-dark(#222,#e8eaed);--body:light-dark(#444,#b8bdc4);--muted:light-dark(#777,#8a9099);--link:light-dark(#1a6fb0,#6cb4ee);--line:light-dark(#e2e2e2,#2a2e34);--badge:light-dark(#f1f1f1,#23272d);--bar:light-dark(#3e5c9a,#7f9fe0);--track:light-dark(#eef1f4,#1d2127)}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
@@ -19,7 +19,7 @@ p{margin:0}
 .page{max-width:900px;margin:0 auto;padding:64px 20px 96px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:90px}
 aside{position:sticky;top:48px;align-self:start;display:grid;gap:24px}
 aside h1{font-size:30px;color:var(--ink);font-weight:700;line-height:1.18}
-.photo{aspect-ratio:270/290;background:linear-gradient(160deg,#dfe9e5,#b9cfc7);display:grid;place-items:center;color:#2f4a41;font:700 64px/1 "Open Sans",sans-serif;letter-spacing:.02em}
+.photo{display:block;width:100%;height:auto;aspect-ratio:270/290;object-fit:cover;background:var(--track)}
 aside .links{display:grid;gap:6px}
 main>h2{font-size:22px;font-weight:700;padding-bottom:22px}
 .proj{border-top:1px solid var(--line);padding:28px 0;display:grid;gap:16px}
@@ -45,8 +45,8 @@ footer{margin-top:48px;font-size:13px;color:var(--muted)}
 <div class="page">
 <aside>
   <h1>Atikur Rahman Titas</h1>
-  <div class="photo" role="img" aria-label="Monogram placeholder for a profile photo">AT</div>
-  <p>Microbiologist and health informatics researcher. Research Assistant in Health Informatics at Bangladesh University of Health Sciences, finishing an MSc (CGPA 3.94). Previously in pharmaceutical quality control at Renata PLC and molecular microbiology at Gono Bishwabidyalay.</p>
+  <img class="photo" src="titas.jpg" width="540" height="580" alt="Atikur Rahman Titas smiling at a desk with a laptop">
+  <p>Microbiologist and health informatics researcher. Research Assistant in Health Informatics at Bangladesh University of Health Sciences, finishing an MSc. Previously in pharmaceutical quality control at Renata PLC and molecular microbiology at Gono Bishwabidyalay.</p>
   <p>Ranked first in my BSc Microbiology class.</p>
   <div class="links" id="links"></div>
 </aside>
